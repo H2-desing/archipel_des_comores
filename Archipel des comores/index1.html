@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Découvrez les Îles Comores</title>
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index1.html">Acceuille</a>
+            <a href="index2.html">Ngazidja</a>
+            <a href="index3.html">Ndzouani</a>
+            <a href="index4.html">Mwali</a>
+            <a href="index5.html">Maoré</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Bienvenue dans l'Archipel des Comores</h1>
+            <p class="subtitle">Perles de l'Océan Indien</p>
+            <div class="slideshow-container">
+                <button class="nav-button prev">&#10094;</button>
+                <button class="nav-button next">&#10095;</button>
+
+                <img src="photos/mausolée du président ahmed abdallah.png" alt="mausolée du président Ahmed Abdallah" class="active">
+                <img src="photos/1c5b422b.JPG" alt="Mosquée de Moroni" height="188px">
+                <img src="photos/Domoni.jpg" alt="Domoni Anjouan">
+                <img src="photos/vue-aerienne-fomboni-tourisme-aux-comores-2000x1250.jpg" alt="Fomboni" height="200px">                
+                <img src="photos/citadelle de mutsamudu.jpg" alt="Mutsamudu">
+                <img src="photos/comores5.webp" alt="" >
+                <img src="photos/4-stones-in-the-karthala.jpg" height="188px" alt="Karatala">
+                <img src="photos/R.jpeg" alt="Lac Salé" height="188px" >
+                <img src="photos/OIP.jpeg" alt="parc mohélie" height="200px">
+                <img src="photos/R (1).jpeg" alt="Plage" height="200px">
+                <img src="photos/Femmes_en_salouva_et_msizano.jpg" alt="">
+                <img src="photos/Champ_d'ylang-ylang_à_Mayotte.jpg" alt="">
+                <img src="photos/240px-Fishermen_at_Moya_beach.jpg" alt="">
+
+
+
+                <div class="dots-container"></div>
+            </div>
+        
+        </section>
+        <section>
+            <h2>Un Archipel d'Exception</h2>
+            <div class="grid-2">
+                <div>
+                    <p>Les Comores, officiellement Union des Comores, sont un État insulaire situé dans le nord du canal du Mozambique, au large des côtes de l'Afrique orientale. Cet archipel volcanique est composé de quatre îles principales qui forment un véritable paradis tropical :</p>
+                    <ul>
+                        <li><strong>Ngazidja</strong> (Grande Comore) - La plus grande île avec son volcan actif</li>
+                        <li><strong>Ndzouani</strong> (Anjouan) - L'île aux nombreuses rivières et cascades</li>
+                        <li><strong>Mwali</strong> (Mohéli) - La plus petite et sauvage, paradis écologique</li>
+                        <li><strong>Maoré</strong> (Mayotte) - L'île au lagon turquoise</li>
+                    </ul>
+                </div>
+                <div class="highlight">
+                    <p>"Les Comores sont comme un jardin flottant dans l'océan, où la nature généreuse rencontre une culture riche et des traditions préservées."</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pourquoi Visiter les Comores?</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>🌋 Nature Volcanique</h3>
+                    <p>Découvrez le majestueux Karthala, l'un des plus grands volcans actifs du monde.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🏝️ Plages Paradisiaques</h3>
+                    <p>Sable blanc, eaux turquoise et récifs coralliens pour des moments inoubliables.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🌿 Biodiversité Unique</h3>
+                    <p>Rencontrez une faune et une flore endémiques dans des écosystèmes préservés.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🕌 Culture Métissée</h3>
+                    <p>Un mélange fascinant d'influences africaines, arabes et malgaches.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Prêt à Explorer?</h2>
+            <p>Choisissez une île pour commencer votre voyage virtuel à travers les Comores :</p>
+            <div class="island-links">
+                <a href="index2.html" class="island-btn">Ngazidja</a>
+                <a href="index3.html" class="island-btn">Ndzouani</a>
+                <a href="index5.html" class="island-btn">Mwali</a>
+                <a href="index5.html" class="island-btn">Maoré</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Découverte des Comores - Tous droits réservés</p>
+        <p>Site créé avec passion pour partager la beauté de l'archipel</p>
+    </footer>
+    <script>
+    const images = document.querySelectorAll('.slideshow-container img');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    const dotsContainer = document.querySelector('.dots-container');
+    let current = 0;
+    let interval;
+
+    // Création des points indicateurs
+    images.forEach((_, index) => {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+            goToSlide(index);
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+        images[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = index;
+        images[current].classList.add('active');
+        dots[current].classList.add('active');
+    }
+
+    function showPrev() {
+        const newIndex = (current - 1 + images.length) % images.length;
+        goToSlide(newIndex);
+    }
+
+    function showNext() {
+        const newIndex = (current + 1) % images.length;
+        goToSlide(newIndex);
+    }
+
+    // Navigation avec les boutons
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+
+    // Défilement automatique (optionnel)
+    function startAutoSlide() {
+        interval = setInterval(showNext, 5000);
+    }
+
+    startAutoSlide();
+
+    // Pause au survol
+    const container = document.querySelector('.slideshow-container');
+    container.addEventListener('mouseenter', () => {
+        clearInterval(interval);
+    });
+
+    container.addEventListener('mouseleave', startAutoSlide);
+</script>
+</body>
+</html>
